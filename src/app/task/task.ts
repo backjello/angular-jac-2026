@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-task',
@@ -6,4 +6,11 @@ import { Component } from '@angular/core';
   templateUrl: './task.html',
   styleUrl: './task.css',
 })
-export class Task {}
+export class Task {
+  @Input("taskInInput")
+  task: string = ""
+
+  // i è number oppure undefined (non è definito)
+  @Input()
+  i: number | undefined;
+}

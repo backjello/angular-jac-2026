@@ -1,9 +1,14 @@
-<input type="text">
+<!-- <app-user></app-user> -->
 
-<button (click)="salva()">
+<input type="text" [(ngModel)]="valore">
+
+<button (click)="salva()" [disabled]="!valore">
   Aggiungi
 </button>
 
+<button (click)="clear()" [disabled]="tasks.length==0">
+  Cancella tutto
+</button>
 
 
 @if (tasks.length==0){
@@ -12,8 +17,10 @@
 @else{
 <p>Le tue task sono:</p>
 
-@for (task of tasks; track task){
-<p>La task è: {{ task }} </p>
+@for (task of tasks; track task; let i = $index){
+<!-- <p>La task è: {{ task }} </p> -->
+<app-task [taskInInput]="task" [i]="i+1"></app-task>
+<button (click)="cancella(i)">Cancella</button>
 }
 
 }
