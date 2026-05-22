@@ -1,0 +1,29 @@
+<input type="text" [(ngModel)]="valore">
+
+<button (click)="aggiungi()" [disabled]="!valore">
+    Aggiungi
+</button>
+
+<button (click)="clear()" [disabled]="tasks.length==0">
+    Cancella tutto
+</button>
+
+<button (click)="carica()">
+    Carica da storage
+</button>
+
+@if (tasks.length==0){
+<p>Non ci sono task salvate</p>
+}
+@else{
+<p>Le tue task sono:</p>
+
+@for (task of tasks; track task; let i = $index){
+<!-- <p>La task è: {{ task }} </p> -->
+<app-task [taskInInput]="task" [i]="i+1"></app-task>
+<button (click)="cancella(i)">Cancella</button>
+}
+
+<button (click)="salva()">Salva le tue task</button>
+
+}

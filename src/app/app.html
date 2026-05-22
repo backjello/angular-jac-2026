@@ -1,26 +1,8 @@
-<!-- <app-user></app-user> -->
+<div>
+    <!-- header -->
+    <u routerLink="/tasks" style="margin-right: 20px;">Le tue task</u>
 
-<input type="text" [(ngModel)]="valore">
+    <u routerLink="/user">Il tuo utente</u>
+</div>
 
-<button (click)="salva()" [disabled]="!valore">
-  Aggiungi
-</button>
-
-<button (click)="clear()" [disabled]="tasks.length==0">
-  Cancella tutto
-</button>
-
-
-@if (tasks.length==0){
-<p>Non ci sono task salvate</p>
-}
-@else{
-<p>Le tue task sono:</p>
-
-@for (task of tasks; track task; let i = $index){
-<!-- <p>La task è: {{ task }} </p> -->
-<app-task [taskInInput]="task" [i]="i+1"></app-task>
-<button (click)="cancella(i)">Cancella</button>
-}
-
-}
+<router-outlet></router-outlet>
